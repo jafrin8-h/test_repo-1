@@ -1,0 +1,375 @@
+{% extends 'base.html'%}
+{% load static %}
+{% block title%}Login - Shikhbe Shobai {% endblock %}
+{% block content%}
+
+<div class="login-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <div class="login-card">
+                    <div class="row g-0">
+                        <!-- Left Side - Brand/Info -->
+                        <div class="col-lg-5 d-none d-lg-block">
+                            <div class="login-brand-section">
+                                <div class="text-center mb-4">
+                                    <img src="{% static 'img/shikhbeshobailogo.png' %}" alt="Shikhbe Shobai" class="logo mb-3" style="max-width: 150px;">
+                                    <h3 class="brand-name">Shikhbe Shobai</h3>
+                                </div>
+                                <div class="features-list">
+                                    <div class="feature-item">
+                                        <i class="fas fa-sign-in-alt"></i>
+                                        <span>Secure Login</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-user-shield"></i>
+                                        <span>Account Protection</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-bolt"></i>
+                                        <span>Fast Access</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-history"></i>
+                                        <span>Session History</span>
+                                    </div>
+                                </div>
+                                <div class="login-quote">
+                                    <p>"Welcome back! Your journey continues"</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Side - Form -->
+                        <div class="col-lg-7">
+                            <div class="login-form-section">
+                                <div class="login-header">
+                                    <h2 class="form-title">Welcome Back</h2>
+                                    <p class="form-subtitle">Sign in to continue your learning journey</p>
+                                </div>
+
+                                {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                                {% endfor %}
+                                
+                                <form action="{%url 'login_func' %}" method="POST" class="login-form">
+                                    {% csrf_token %}
+                                    
+                                    <div class="form-group">
+                                        <label for="username" class="form-label">Username</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="fas fa-user"></i>
+                                            </span>
+                                            <input type="text" 
+                                                   id="username" 
+                                                   name="username" 
+                                                   class="form-control"
+                                                   placeholder="Enter your username"
+                                                   required>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="password" class="form-label">Password</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="fas fa-lock"></i>
+                                            </span>
+                                            <input type="password" 
+                                                   id="password" 
+                                                   name="password" 
+                                                   class="form-control"
+                                                   placeholder="Enter your password"
+                                                   required>
+                                            <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group form-check d-flex justify-content-between align-items-center">
+                                        <div class="form-check">
+                                            <input type="checkbox" class="form-check-input" id="remember">
+                                            <label class="form-check-label" for="remember">
+                                                Remember me
+                                            </label>
+                                        </div>
+                                        <a href="{% url 'forget_password_func' %}" class="text-link">Forgot password?</a>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary btn-login w-100">
+                                        <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                                    </button>
+                                    
+                                    <div class="login-divider">
+                                        <span>or continue with</span>
+                                    </div>
+                                    
+                                    <div class="social-login">
+                                        <button type="button" class="btn btn-outline-secondary btn-social">
+                                            <i class="fab fa-google"></i> Google
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary btn-social">
+                                            <i class="fab fa-facebook-f"></i> Facebook
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="login-footer text-center mt-4">
+                                        <p>Don't have an account? 
+                                            <a href="{% url 'signup_func' %}" class="text-link">Sign Up</a>
+                                        </p>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .login-page {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 40px 0;
+    }
+    
+    .login-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        min-height: 500px;
+    }
+    
+    .login-brand-section {
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        color: white;
+        height: 100%;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .brand-name {
+        font-weight: 700;
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+    }
+    
+    .features-list {
+        margin: 30px 0;
+    }
+    
+    .feature-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        font-size: 0.95rem;
+    }
+    
+    .feature-item i {
+        font-size: 1.2rem;
+        margin-right: 15px;
+        width: 24px;
+        text-align: center;
+    }
+    
+    .login-quote {
+        margin-top: auto;
+        font-style: italic;
+        opacity: 0.9;
+        font-size: 0.9rem;
+    }
+    
+    .login-form-section {
+        padding: 40px;
+        height: 100%;
+    }
+    
+    .login-header {
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    
+    .form-title {
+        color: #333;
+        font-weight: 700;
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+    
+    .form-subtitle {
+        color: #666;
+        font-size: 0.95rem;
+    }
+    
+    .form-group {
+        margin-bottom: 25px;
+    }
+    
+    .form-label {
+        font-weight: 600;
+        color: #555;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+    }
+    
+    .input-group-text {
+        background-color: #f8f9fa;
+        border-color: #dee2e6;
+    }
+    
+    .form-control {
+        padding: 12px 15px;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        transition: all 0.3s;
+    }
+    
+    .form-control:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+    
+    .btn-login {
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        border: none;
+        padding: 14px;
+        font-weight: 600;
+        font-size: 1rem;
+        border-radius: 8px;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+    }
+    
+    .login-divider {
+        display: flex;
+        align-items: center;
+        margin: 25px 0;
+        color: #999;
+    }
+    
+    .login-divider::before,
+    .login-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #e2e8f0;
+    }
+    
+    .login-divider span {
+        padding: 0 15px;
+        font-size: 0.85rem;
+    }
+    
+    .social-login {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .btn-social {
+        flex: 1;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: 500;
+    }
+    
+    .form-text {
+        color: #6b7280;
+        font-size: 0.85rem;
+    }
+    
+    .text-link {
+        color: #4f46e5;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    
+    .text-link:hover {
+        color: #7c3aed;
+        text-decoration: underline;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 992px) {
+        .login-brand-section {
+            padding: 30px;
+        }
+        
+        .login-form-section {
+            padding: 30px;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .login-page {
+            padding: 20px 0;
+        }
+        
+        .login-card {
+            border-radius: 15px;
+        }
+        
+        .social-login {
+            flex-direction: column;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .login-brand-section {
+            display: none;
+        }
+        
+        .login-form-section {
+            padding: 25px;
+        }
+        
+        .form-title {
+            font-size: 1.75rem;
+        }
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const password = document.getElementById('password');
+    const togglePassword = document.getElementById('togglePassword');
+    
+    // Toggle password visibility
+    togglePassword.addEventListener('click', function() {
+        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+        password.setAttribute('type', type);
+        this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+    });
+    
+    // Auto-focus username field
+    document.getElementById('username').focus();
+    
+    // Form validation
+    document.querySelector('.login-form').addEventListener('submit', function(e) {
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+        
+        if (!username || !password) {
+            e.preventDefault();
+            alert('Please enter both username and password.');
+            return false;
+        }
+    });
+});
+</script>
+
+{% endblock %}

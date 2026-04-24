@@ -1,0 +1,188 @@
+{% extends 'base.html'%}
+{% load static %}
+{% block title%} Product Not Found | 404 Error {% endblock %}
+{% block content%}
+
+<!-- 404 Error Page Start -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <div class="error-404-content">
+                    <!-- Error Number -->
+                    <div class="error-number mb-4 wow fadeInDown" data-wow-delay="0.1s">
+                        <h1 class="display-1 text-primary fw-bold">404</h1>
+                    </div>
+                    
+                    <!-- Error Message -->
+                    <div class="error-message mb-4 wow fadeInUp" data-wow-delay="0.2s">
+                        <h2 class="mb-3">Product Not Found</h2>
+                        <p class="text-muted fs-5 mb-4">
+                            Oops! The product you're looking for doesn't exist in our database.
+                        </p>
+                        <p class="text-muted">
+                            The product might have been removed, renamed, or is temporarily unavailable.
+                        </p>
+                    </div>
+                    
+                    <!-- Error Image -->
+                    <div class="error-image mb-4 wow fadeInUp" data-wow-delay="0.3s">
+                        <img src="{% static '' %}img/404-product.png" 
+                             alt="Product Not Found" 
+                             class="img-fluid rounded"
+                             style="max-width: 400px;"
+                             onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2Y4ZjlmYSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmaWxsPSIjNmM3NTdkIj5Qcm9kdWN0IE5vdCBGb3VuZDwvdGV4dD48L3N2Zz4='">
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="error-actions wow fadeInUp" data-wow-delay="0.4s">
+                        <div class="d-flex justify-content-center gap-3 flex-wrap">
+                            <a href="{% url 'index' %}" class="btn btn-primary rounded-pill px-4 py-3">
+                                <i class="fas fa-home me-2"></i>
+                                Back to Home
+                            </a>
+                            <a href="{% url 'best_seller_func' %}" class="btn btn-outline-primary rounded-pill px-4 py-3">
+                                <i class="fas fa-fire me-2"></i>
+                                View Bestsellers
+                            </a>
+                            <a href="{% url 'shop_func' %}" class="btn btn-outline-secondary rounded-pill px-4 py-3">
+                                <i class="fas fa-shopping-bag me-2"></i>
+                                Browse Shop
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Search Bar -->
+                    <div class="error-search mt-5 wow fadeInUp" data-wow-delay="0.5s">
+                        <div class="row justify-content-center">
+                            <div class="col-md-8">
+                                <div class="position-relative">
+                                    <input type="text" 
+                                           class="form-control rounded-pill py-3 ps-4 pe-5" 
+                                           placeholder="Search for products..."
+                                           id="errorSearchInput">
+                                    <button class="btn btn-primary rounded-pill position-absolute top-0 end-0 py-2 mt-2 me-2"
+                                            onclick="performSearch()">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Helpful Links -->
+                    <div class="helpful-links mt-5 wow fadeInUp" data-wow-delay="0.6s">
+                        <h5 class="mb-3">You might be looking for:</h5>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="link-card border rounded p-3 text-center">
+                                    <i class="fas fa-fire text-primary fs-3 mb-2"></i>
+                                    <h6>Bestselling Products</h6>
+                                    <p class="small text-muted mb-0">Check out our popular items</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="link-card border rounded p-3 text-center">
+                                    <i class="fas fa-tag text-success fs-3 mb-2"></i>
+                                    <h6>Special Offers</h6>
+                                    <p class="small text-muted mb-0">Find great deals today</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="link-card border rounded p-3 text-center">
+                                    <i class="fas fa-clock text-warning fs-3 mb-2"></i>
+                                    <h6>New Arrivals</h6>
+                                    <p class="small text-muted mb-0">Latest products in stock</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- 404 Error Page End -->
+
+<style>
+.error-404-content {
+    padding: 2rem 0;
+}
+
+.error-number h1 {
+    font-size: 8rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    background: linear-gradient(45deg, #0d6efd, #6610f2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.error-message h2 {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.link-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+}
+
+.link-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border-color: #0d6efd !important;
+}
+
+.link-card:hover h6 {
+    color: #0d6efd;
+}
+
+@media (max-width: 768px) {
+    .error-number h1 {
+        font-size: 6rem;
+    }
+    
+    .error-actions .d-flex {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .error-actions .btn {
+        width: 250px;
+    }
+}
+</style>
+
+<script>
+function performSearch() {
+    const searchTerm = document.getElementById('errorSearchInput').value.trim();
+    if (searchTerm) {
+        // Redirect to shop with search parameter
+        window.location.href = `/shop/?search=${encodeURIComponent(searchTerm)}`;
+    }
+}
+
+// Handle Enter key in search input
+document.getElementById('errorSearchInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        performSearch();
+    }
+});
+
+// Add click handlers to link cards
+document.querySelectorAll('.link-card').forEach((card, index) => {
+    card.addEventListener('click', function() {
+        const destinations = [
+            '{% url "best_seller_func" %}',
+            '{% url "shop_func" %}',
+            '{% url "shop_func" %}'
+        ];
+        window.location.href = destinations[index];
+    });
+});
+</script>
+
+{% endblock %}

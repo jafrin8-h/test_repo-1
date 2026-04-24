@@ -1,0 +1,785 @@
+{% extends 'base.html'%}
+{% load static %}
+{% block title%}Sign Up - Shikhbe Shobai {% endblock %}
+{% block content%}
+
+<div class="signup-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <div class="signup-card">
+                    <div class="row g-0">
+                        <!-- Left Side - Brand/Info -->
+                        <div class="col-lg-5 d-none d-lg-block">
+                            <div class="signup-brand-section">
+                                <div class="text-center mb-4">
+                                    <img src="{% static 'img/shikhbeshobailogo.png' %}" alt="Shikhbe Shobai" class="logo mb-3" style="max-width: 150px;">
+                                    <h3 class="brand-name">Shikhbe Shobai</h3>
+                                </div>
+                                <div class="features-list">
+                                    <div class="feature-item">
+                                        <i class="fas fa-graduation-cap"></i>
+                                        <span>Interactive Learning</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-chalkboard-teacher"></i>
+                                        <span>Expert Mentors</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-certificate"></i>
+                                        <span>Industry Certification</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-briefcase"></i>
+                                        <span>Career Support</span>
+                                    </div>
+                                </div>
+                                <div class="signup-quote">
+                    `               <p>"Empowering learners through practical education"</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Side - Form -->
+                        <div class="col-lg-7">
+                            <div class="signup-form-section">
+                                <div class="form-toggle-header">
+                                    <div class="toggle-buttons">
+                                        <button type="button" class="toggle-btn active" id="signupToggle">
+                                            <i class="fas fa-user-plus me-2"></i>Sign Up
+                                        </button>
+                                        <button type="button" class="toggle-btn" id="loginToggle">
+                                            <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Signup Form -->
+                                <div id="signupForm" class="form-container active">
+                                    <div class="signup-header">
+                                        <h2 class="form-title">Create Account</h2>
+                                        <p class="form-subtitle">Join Shikhbe Shobai to start your learning journey</p>
+                                    </div>
+
+                                    {% for message in messages %}
+                                    {{ message }}
+                                    {% endfor %}
+                                    
+   
+                                <form action="{%url 'signup_func' %}" method="POST" class="signup-form">
+                                    {% csrf_token %}
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="first_name" class="form-label">First Name</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="fas fa-user"></i>
+                                                    </span>
+                                                    <input type="text" 
+                                                           id="first_name" 
+                                                           name="first_name" 
+                                                           class="form-control"
+                                                           placeholder="Enter first name"
+                                                           required>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="last_name" class="form-label">Last Name</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="fas fa-user"></i>
+                                                    </span>
+                                                    <input type="text" 
+                                                           id="last_name" 
+                                                           name="last_name" 
+                                                           class="form-control"
+                                                           placeholder="Enter last name"
+                                                           required>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="username" class="form-label">Username</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="fas fa-at"></i>
+                                            </span>
+                                            <input type="text" 
+                                                   id="username" 
+                                                   name="username" 
+                                                   class="form-control"
+                                                   placeholder="Choose a username"
+                                                   required>
+                                        </div>
+                                        <small class="form-text">This will be your unique identifier</small>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="email" class="form-label">Email Address</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="fas fa-envelope"></i>
+                                            </span>
+                                            <input type="email" 
+                                                   id="email" 
+                                                   name="email" 
+                                                   class="form-control"
+                                                   placeholder="Enter your email"
+                                                   required>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="password" class="form-label">Password</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="fas fa-lock"></i>
+                                            </span>
+                                            <input type="password" 
+                                                   id="password" 
+                                                   name="password" 
+                                                   class="form-control"
+                                                   placeholder="Create a strong password"
+                                                   required>
+                                            <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                        <div class="password-strength mt-2">
+                                            <div class="strength-bar">
+                                                <div class="strength-segment"></div>
+                                                <div class="strength-segment"></div>
+                                                <div class="strength-segment"></div>
+                                                <div class="strength-segment"></div>
+                                            </div>
+                                            <small class="form-text">Use at least 8 characters with mix of letters, numbers & symbols</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="confirm_password" class="form-label">Confirm Password</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="fas fa-lock"></i>
+                                            </span>
+                                            <input type="password" 
+                                                   id="confirm_password" 
+                                                   name="confirm_password" 
+                                                   class="form-control"
+                                                   placeholder="Confirm your password"
+                                                   required>
+                                            <button class="btn btn-outline-secondary" type="button" id="toggleConfirmPassword">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                        <div id="password-match-feedback" class="mt-2">
+                                            <small class="form-text text-muted">Passwords must match</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group form-check">
+                                        <input type="checkbox" class="form-check-input" id="terms" required>
+                                        <label class="form-check-label" for="terms">
+                                            I agree to the <a href="#" class="text-link">Terms & Conditions</a> and <a href="#" class="text-link">Privacy Policy</a>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="form-group form-check">
+                                        <input type="checkbox" class="form-check-input" id="newsletter">
+                                        <label class="form-check-label" for="newsletter">
+                                            Subscribe to our newsletter for updates
+                                        </label>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary btn-signup w-100">
+                                        <i class="fas fa-user-plus me-2"></i>Create Account
+                                    </button>
+                                    
+                                    <div class="signup-divider">
+                                        <span>or continue with</span>
+                                    </div>
+                                    
+                                    <div class="social-signup">
+                                        <button type="button" class="btn btn-outline-secondary btn-social">
+                                            <i class="fab fa-google"></i> Google
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary btn-social">
+                                            <i class="fab fa-facebook-f"></i> Facebook
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="signup-footer text-center mt-4">
+                                        <p>Already have an account? 
+                                            <a href="#" class="text-link" onclick="showLoginForm()">Sign In</a>
+                                        </p>
+                                    </div>
+                                </form>
+                                </div>
+                                
+                                <!-- Login Form -->
+                                <div id="loginForm" class="form-container">
+                                    <div class="login-header">
+                                        <h2 class="form-title">Welcome Back</h2>
+                                        <p class="form-subtitle">Sign in to continue your learning journey</p>
+                                    </div>
+
+                                    {% for message in messages %}
+                                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                        {{ message }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                    </div>
+                                    {% endfor %}
+                                    
+                                    <form action="{%url 'login_func' %}" method="POST" class="login-form">
+                                        {% csrf_token %}
+                                        
+                                        <div class="form-group">
+                                            <label for="login_username" class="form-label">Username</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="fas fa-user"></i>
+                                                </span>
+                                                <input type="text" 
+                                                       id="login_username" 
+                                                       name="username" 
+                                                       class="form-control"
+                                                       placeholder="Enter your username"
+                                                       required>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="login_password" class="form-label">Password</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="fas fa-lock"></i>
+                                                </span>
+                                                <input type="password" 
+                                                       id="login_password" 
+                                                       name="password" 
+                                                       class="form-control"
+                                                       placeholder="Enter your password"
+                                                       required>
+                                                <button class="btn btn-outline-secondary" type="button" id="toggleLoginPassword">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="form-group form-check d-flex justify-content-between align-items-center">
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input" id="remember">
+                                                <label class="form-check-label" for="remember">
+                                                    Remember me
+                                                </label>
+                                            </div>
+                                            <a href="#" class="text-link">Forgot password?</a>
+                                        </div>
+                                        
+                                        <button type="submit" class="btn btn-primary btn-login w-100">
+                                            <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                                        </button>
+                                        
+                                        <div class="login-divider">
+                                            <span>or continue with</span>
+                                        </div>
+                                        
+                                        <div class="social-login">
+                                            <button type="button" class="btn btn-outline-secondary btn-social">
+                                                <i class="fab fa-google"></i> Google
+                                            </button>
+                                            <button type="button" class="btn btn-outline-secondary btn-social">
+                                                <i class="fab fa-facebook-f"></i> Facebook
+                                            </button>
+                                        </div>
+                                        
+                                        <div class="login-footer text-center mt-4">
+                                            <p>Don't have an account? 
+                                                <a href="#" class="text-link" onclick="showSignupForm()">Sign Up</a>
+                                            </p>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .signup-page {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 40px 0;
+    }
+    
+    .signup-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        min-height: 600px;
+    }
+    
+    .signup-brand-section {
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        color: white;
+        height: 100%;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .brand-name {
+        font-weight: 700;
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+    }
+    
+    .features-list {
+        margin: 30px 0;
+    }
+    
+    .feature-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        font-size: 0.95rem;
+    }
+    
+    .feature-item i {
+        font-size: 1.2rem;
+        margin-right: 15px;
+        width: 24px;
+        text-align: center;
+    }
+    
+    .signup-quote {
+        margin-top: auto;
+        font-style: italic;
+        opacity: 0.9;
+        font-size: 0.9rem;
+    }
+    
+    .signup-form-section {
+        padding: 40px;
+        height: 100%;
+    }
+    
+    .form-toggle-header {
+        margin-bottom: 30px;
+    }
+    
+    .toggle-buttons {
+        display: flex;
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 4px;
+        gap: 4px;
+    }
+    
+    .toggle-btn {
+        flex: 1;
+        padding: 12px 20px;
+        border: none;
+        background: transparent;
+        border-radius: 8px;
+        font-weight: 600;
+        color: #666;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+    }
+    
+    .toggle-btn.active {
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        color: white;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+    
+    .toggle-btn:hover:not(.active) {
+        background: #e2e8f0;
+    }
+    
+    .form-container {
+        display: none;
+        animation: fadeIn 0.3s ease-in-out;
+    }
+    
+    .form-container.active {
+        display: block;
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .btn-login {
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        border: none;
+        padding: 14px;
+        font-weight: 600;
+        font-size: 1rem;
+        border-radius: 8px;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+    }
+    
+    .login-divider {
+        display: flex;
+        align-items: center;
+        margin: 25px 0;
+        color: #999;
+    }
+    
+    .login-divider::before,
+    .login-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #e2e8f0;
+    }
+    
+    .login-divider span {
+        padding: 0 15px;
+        font-size: 0.85rem;
+    }
+    
+    .social-login {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .signup-header {
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    
+    .form-title {
+        color: #333;
+        font-weight: 700;
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+    
+    .form-subtitle {
+        color: #666;
+        font-size: 0.95rem;
+    }
+    
+    .form-group {
+        margin-bottom: 25px;
+    }
+    
+    .form-label {
+        font-weight: 600;
+        color: #555;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+    }
+    
+    .input-group-text {
+        background-color: #f8f9fa;
+        border-color: #dee2e6;
+    }
+    
+    .form-control {
+        padding: 12px 15px;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        transition: all 0.3s;
+    }
+    
+    .form-control:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+    
+    .password-strength {
+        display: none;
+    }
+    
+    .strength-bar {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 5px;
+    }
+    
+    .strength-segment {
+        flex: 1;
+        height: 4px;
+        background: #e2e8f0;
+        border-radius: 2px;
+    }
+    
+    .btn-signup {
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        border: none;
+        padding: 14px;
+        font-weight: 600;
+        font-size: 1rem;
+        border-radius: 8px;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .btn-signup:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+    }
+    
+    .signup-divider {
+        display: flex;
+        align-items: center;
+        margin: 25px 0;
+        color: #999;
+    }
+    
+    .signup-divider::before,
+    .signup-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #e2e8f0;
+    }
+    
+    .signup-divider span {
+        padding: 0 15px;
+        font-size: 0.85rem;
+    }
+    
+    .social-signup {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .btn-social {
+        flex: 1;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: 500;
+    }
+    
+    .form-text {
+        color: #6b7280;
+        font-size: 0.85rem;
+    }
+    
+    .text-link {
+        color: #4f46e5;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    
+    .text-link:hover {
+        color: #7c3aed;
+        text-decoration: underline;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 992px) {
+        .signup-brand-section {
+            padding: 30px;
+        }
+        
+        .signup-form-section {
+            padding: 30px;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .signup-page {
+            padding: 20px 0;
+        }
+        
+        .signup-card {
+            border-radius: 15px;
+        }
+        
+        .social-signup {
+            flex-direction: column;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .signup-brand-section {
+            display: none;
+        }
+        
+        .signup-form-section {
+            padding: 25px;
+        }
+        
+        .form-title {
+            font-size: 1.75rem;
+        }
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Form toggle elements
+    const signupToggle = document.getElementById('signupToggle');
+    const loginToggle = document.getElementById('loginToggle');
+    const signupForm = document.getElementById('signupForm');
+    const loginForm = document.getElementById('loginForm');
+    
+    // Password elements for signup
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirm_password');
+    const togglePassword = document.getElementById('togglePassword');
+    const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+    const passwordMatchFeedback = document.getElementById('password-match-feedback');
+    
+    // Password elements for login
+    const loginPassword = document.getElementById('login_password');
+    const toggleLoginPassword = document.getElementById('toggleLoginPassword');
+    
+    // Form toggle functionality
+    signupToggle.addEventListener('click', function() {
+        showSignupForm();
+    });
+    
+    loginToggle.addEventListener('click', function() {
+        showLoginForm();
+    });
+    
+    // Global functions for form switching
+    window.showSignupForm = function() {
+        signupToggle.classList.add('active');
+        loginToggle.classList.remove('active');
+        signupForm.classList.add('active');
+        loginForm.classList.remove('active');
+    };
+    
+    window.showLoginForm = function() {
+        loginToggle.classList.add('active');
+        signupToggle.classList.remove('active');
+        loginForm.classList.add('active');
+        signupForm.classList.remove('active');
+        // Auto-focus login username field
+        setTimeout(() => {
+            document.getElementById('login_username').focus();
+        }, 300);
+    };
+    
+    // Toggle password visibility
+    togglePassword.addEventListener('click', function() {
+        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+        password.setAttribute('type', type);
+        this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+    });
+    
+    toggleConfirmPassword.addEventListener('click', function() {
+        const type = confirmPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+        confirmPassword.setAttribute('type', type);
+        this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+    });
+    
+    // Login password toggle
+    if (toggleLoginPassword) {
+        toggleLoginPassword.addEventListener('click', function() {
+            const type = loginPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+            loginPassword.setAttribute('type', type);
+            this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+        });
+    }
+    
+    // Real-time password validation
+    function validatePasswords() {
+        const passwordValue = password.value;
+        const confirmPasswordValue = confirmPassword.value;
+        
+        if (confirmPasswordValue === '') {
+            passwordMatchFeedback.innerHTML = '<small class="form-text text-muted">Passwords must match</small>';
+            confirmPassword.classList.remove('is-valid', 'is-invalid');
+            return false;
+        }
+        
+        if (passwordValue === confirmPasswordValue) {
+            passwordMatchFeedback.innerHTML = '<small class="form-text text-success"><i class="fas fa-check-circle"></i> Passwords match</small>';
+            confirmPassword.classList.remove('is-invalid');
+            confirmPassword.classList.add('is-valid');
+            return true;
+        } else {
+            passwordMatchFeedback.innerHTML = '<small class="form-text text-danger"><i class="fas fa-times-circle"></i> Passwords do not match</small>';
+            confirmPassword.classList.remove('is-valid');
+            confirmPassword.classList.add('is-invalid');
+            return false;
+        }
+    }
+    
+    // Check password match when user types in either field
+    password.addEventListener('input', validatePasswords);
+    confirmPassword.addEventListener('input', validatePasswords);
+    
+    // Password strength indicator
+    function checkPasswordStrength(password) {
+        let strength = 0;
+        
+        if (password.length >= 8) strength++;
+        if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength++;
+        if (password.match(/[0-9]/)) strength++;
+        if (password.match(/[^a-zA-Z0-9]/)) strength++;
+        
+        return strength;
+    }
+    
+    password.addEventListener('input', function() {
+        const strength = checkPasswordStrength(this.value);
+        const strengthBar = document.querySelector('.strength-bar');
+        const segments = document.querySelectorAll('.strength-segment');
+        
+        if (this.value.length > 0) {
+            document.querySelector('.password-strength').style.display = 'block';
+            
+            // Reset all segments
+            segments.forEach(segment => {
+                segment.style.background = '#e2e8f0';
+            });
+            
+            // Color segments based on strength
+            const colors = ['#ef4444', '#f59e0b', '#eab308', '#22c55e'];
+            for (let i = 0; i < strength; i++) {
+                segments[i].style.background = colors[strength - 1];
+            }
+        } else {
+            document.querySelector('.password-strength').style.display = 'none';
+        }
+        
+        validatePasswords();
+    });
+    
+    // Form submission validation
+    document.querySelector('.signup-form').addEventListener('submit', function(e) {
+        if (!validatePasswords()) {
+            e.preventDefault();
+            alert('Please make sure your passwords match before submitting.');
+        }
+    });
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,382 @@
+{% extends 'base.html'%}
+{% load static %}
+{% block title%} Checkout - Shikhbe Shobai {% endblock %}
+{% block content%}
+
+ <!-- Checkout Page Start -->
+    <div class="container-fluid py-5">
+        <div class="container py-5">
+            <div class="row">
+                <!-- Billing & Shipping Information -->
+                <div class="col-lg-8">
+                    <div class="bg-light rounded p-4 mb-4">
+                        <h4 class="mb-4">Billing Information</h4>
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="firstName" placeholder="First Name" required>
+                                        <label for="firstName">First Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="lastName" placeholder="Last Name" required>
+                                        <label for="lastName">Last Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <input type="email" class="form-control" id="email" placeholder="Email" required>
+                                        <label for="email">Email</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <input type="tel" class="form-control" id="phone" placeholder="Phone" required>
+                                        <label for="phone">Phone Number</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="address" placeholder="Address" required>
+                                        <label for="address">Address</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="city" placeholder="City" required>
+                                        <label for="city">City</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="state" placeholder="State" required>
+                                        <label for="state">State</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="zip" placeholder="ZIP Code" required>
+                                        <label for="zip">ZIP Code</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select" id="country" required>
+                                            <option value="">Select Country</option>
+                                            <option value="US">United States</option>
+                                            <option value="UK">United Kingdom</option>
+                                            <option value="CA">Canada</option>
+                                            <option value="AU">Australia</option>
+                                            <option value="BD">Bangladesh</option>
+                                            <option value="IN">India</option>
+                                            <option value="PK">Pakistan</option>
+                                        </select>
+                                        <label for="country">Country</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="bg-light rounded p-4 mb-4">
+                        <h4 class="mb-4">Shipping Information</h4>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="sameAsBilling">
+                            <label class="form-check-label" for="sameAsBilling">
+                                Same as billing address
+                            </label>
+                        </div>
+                        <form id="shippingForm" style="display: none;">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="shippingAddress" placeholder="Shipping Address">
+                                        <label for="shippingAddress">Shipping Address</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="shippingCity" placeholder="City">
+                                        <label for="shippingCity">City</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="shippingState" placeholder="State">
+                                        <label for="shippingState">State</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="shippingZip" placeholder="ZIP Code">
+                                        <label for="shippingZip">ZIP Code</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select" id="shippingCountry">
+                                            <option value="">Select Country</option>
+                                            <option value="US">United States</option>
+                                            <option value="UK">United Kingdom</option>
+                                            <option value="CA">Canada</option>
+                                            <option value="AU">Australia</option>
+                                            <option value="BD">Bangladesh</option>
+                                            <option value="IN">India</option>
+                                            <option value="PK">Pakistan</option>
+                                        </select>
+                                        <label for="shippingCountry">Country</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="bg-light rounded p-4">
+                        <h4 class="mb-4">Payment Method</h4>
+                        <div class="payment-methods">
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="creditCard" checked>
+                                <label class="form-check-label" for="creditCard">
+                                    <i class="fas fa-credit-card me-2"></i>Credit/Debit Card
+                                </label>
+                            </div>
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="paypal">
+                                <label class="form-check-label" for="paypal">
+                                    <i class="fab fa-paypal me-2"></i>PayPal
+                                </label>
+                            </div>
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="cashOnDelivery">
+                                <label class="form-check-label" for="cashOnDelivery">
+                                    <i class="fas fa-money-bill-wave me-2"></i>Cash on Delivery
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Credit Card Form -->
+                        <div id="creditCardForm" class="mt-4">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="cardName" placeholder="Cardholder Name" required>
+                                        <label for="cardName">Cardholder Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="cardNumber" placeholder="Card Number" maxlength="19" required>
+                                        <label for="cardNumber">Card Number</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="expiry" placeholder="MM/YY" maxlength="5" required>
+                                        <label for="expiry">Expiry Date</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="cvv" placeholder="CVV" maxlength="4" required>
+                                        <label for="cvv">CVV</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="col-lg-4">
+                    <div class="bg-light rounded">
+                        <div class="p-4">
+                            <h4 class="mb-4">Order Summary</h4>
+                            
+                            <!-- Order Items -->
+                            <div class="order-items mb-4">
+                                <div class="d-flex justify-content-between mb-3">
+                                    <div>
+                                        <p class="mb-0">Apple iPad Mini x3</p>
+                                        <small class="text-muted">G2356</small>
+                                    </div>
+                                    <p class="mb-0">$8.97</p>
+                                </div>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <div>
+                                        <p class="mb-0">Wireless Mouse x1</p>
+                                        <small class="text-muted">W1234</small>
+                                    </div>
+                                    <p class="mb-0">$25.99</p>
+                                </div>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <div>
+                                        <p class="mb-0">USB Cable x2</p>
+                                        <small class="text-muted">U5678</small>
+                                    </div>
+                                    <p class="mb-0">$15.98</p>
+                                </div>
+                            </div>
+
+                            <!-- Price Breakdown -->
+                            <div class="price-breakdown">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <h6 class="mb-0">Subtotal:</h6>
+                                    <p class="mb-0">$50.94</p>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <h6 class="mb-0">Shipping:</h6>
+                                    <p class="mb-0">$3.00</p>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <h6 class="mb-0">Tax:</h6>
+                                    <p class="mb-0">$4.08</p>
+                                </div>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <h6 class="mb-0">Discount:</h6>
+                                    <p class="mb-0 text-success">-$5.00</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="py-4 mb-4 border-top border-bottom d-flex justify-content-between">
+                            <h5 class="mb-0 ps-4 me-4">Total</h5>
+                            <p class="mb-0 pe-4">$53.02</p>
+                        </div>
+                        
+                        <div class="px-4 pb-4">
+                            <button class="btn btn-primary rounded-pill px-4 py-3 text-uppercase w-100" type="button">
+                                <i class="fas fa-lock me-2"></i>Place Order
+                            </button>
+                            <p class="text-center mt-3 mb-0">
+                                <small class="text-muted">
+                                    <i class="fas fa-shield-alt me-1"></i>
+                                    Secure checkout powered by SSL encryption
+                                </small>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Checkout Page End -->
+
+<style>
+    .form-floating label {
+        color: #6c757d;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+    
+    .payment-methods .form-check {
+        padding: 15px;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .payment-methods .form-check:hover {
+        border-color: #007bff;
+        background-color: #f8f9fa;
+    }
+    
+    .payment-methods .form-check-input:checked + label {
+        color: #007bff;
+        font-weight: 600;
+    }
+    
+    .order-items > div {
+        padding-bottom: 15px;
+        border-bottom: 1px solid #dee2e6;
+    }
+    
+    .order-items > div:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        border: none;
+        font-weight: 600;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+    }
+    
+    @media (max-width: 768px) {
+        .container-fluid {
+            padding: 20px 0;
+        }
+        
+        .bg-light {
+            padding: 20px !important;
+        }
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Same as billing address checkbox
+    const sameAsBilling = document.getElementById('sameAsBilling');
+    const shippingForm = document.getElementById('shippingForm');
+    
+    sameAsBilling.addEventListener('change', function() {
+        if (this.checked) {
+            shippingForm.style.display = 'none';
+        } else {
+            shippingForm.style.display = 'block';
+        }
+    });
+    
+    // Payment method selection
+    const paymentMethods = document.querySelectorAll('input[name="paymentMethod"]');
+    const creditCardForm = document.getElementById('creditCardForm');
+    
+    paymentMethods.forEach(method => {
+        method.addEventListener('change', function() {
+            if (this.id === 'creditCard') {
+                creditCardForm.style.display = 'block';
+            } else {
+                creditCardForm.style.display = 'none';
+            }
+        });
+    });
+    
+    // Card number formatting
+    const cardNumber = document.getElementById('cardNumber');
+    cardNumber.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\s/g, '');
+        let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+        e.target.value = formattedValue;
+    });
+    
+    // Expiry date formatting
+    const expiry = document.getElementById('expiry');
+    expiry.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length >= 2) {
+            value = value.slice(0, 2) + '/' + value.slice(2, 4);
+        }
+        e.target.value = value;
+    });
+    
+    // CVV validation
+    const cvv = document.getElementById('cvv');
+    cvv.addEventListener('input', function(e) {
+        e.target.value = e.target.value.replace(/\D/g, '');
+    });
+});
+</script>
+
+{% endblock %}
